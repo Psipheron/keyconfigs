@@ -1,0 +1,9 @@
+.gradle/
+build/
+out/
+*.iml
+.idea/
+run/
+.DS_Store
+gradle/qustodio-truststore.jks
+.claude/

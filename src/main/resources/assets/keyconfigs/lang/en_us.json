@@ -1,0 +1,11 @@
+{
+	"key.categories.keyconfigs": "KeyConfigs",
+	"key.keyconfigs.open_menu": "Open Profile Manager",
+	"key.keyconfigs.cycle_profile": "Cycle Keybind Profile",
+	"keyconfigs.screen.title": "Keybind Profiles",
+	"keyconfigs.screen.rename": "Rename Profile",
+	"keyconfigs.screen.save_current": "Save Current Bindings As...",
+	"keyconfigs.screen.delete_title": "Delete Profile",
+	"keyconfigs.screen.delete_message": "Are you sure you want to delete the profile \"%s\"? This cannot be undone.",
+	"keyconfigs.switched": "Switched to keybind profile: %s"
+}

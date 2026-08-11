@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "keyconfigs",
+	"version": "${version}",
+	"name": "KeyConfigs",
+	"description": "Save and switch between multiple keybind layouts (PvP, building, survival, etc.), including keybinds registered by other mods.",
+	"authors": [
+		"henrytunguz"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.keyconfigs.client.KeyConfigsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
