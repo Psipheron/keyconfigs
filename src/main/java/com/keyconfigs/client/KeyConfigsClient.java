@@ -6,7 +6,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -26,14 +26,14 @@ public final class KeyConfigsClient implements ClientModInitializer {
 		// during Minecraft's own constructor, so defer profile loading until CLIENT_STARTED.
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> ProfileManager.load());
 
-		openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key." + MOD_ID + ".open_menu",
 				InputConstants.Type.KEYSYM,
 				GLFW.GLFW_KEY_K,
 				CATEGORY
 		));
 
-		cycleProfileKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		cycleProfileKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key." + MOD_ID + ".cycle_profile",
 				InputConstants.Type.KEYSYM,
 				GLFW.GLFW_KEY_UNKNOWN,
@@ -49,7 +49,7 @@ public final class KeyConfigsClient implements ClientModInitializer {
 			while (cycleProfileKey.consumeClick()) {
 				ProfileManager.cycleToNext().ifPresent(name -> {
 					if (client.player != null) {
-						client.player.sendOverlayMessage(Component.translatable("keyconfigs.switched", name));
+						client.player.displayClientMessage(Component.translatable("keyconfigs.switched", name), true);
 					}
 				});
 			}

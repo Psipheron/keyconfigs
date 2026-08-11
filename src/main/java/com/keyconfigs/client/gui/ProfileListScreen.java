@@ -1,7 +1,7 @@
 package com.keyconfigs.client.gui;
 
 import com.keyconfigs.client.profile.ProfileManager;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -86,9 +86,9 @@ public final class ProfileListScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(guiGraphicsExtractor, mouseX, mouseY, partialTick);
-		guiGraphicsExtractor.centeredText(font, title, width / 2, 15, 0xFFFFFF);
+	public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+		super.render(context, mouseX, mouseY, delta);
+		context.drawCenteredString(font, title, width / 2, 15, 0xFFFFFF);
 	}
 
 	@Override
