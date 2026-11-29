@@ -45,34 +45,30 @@ public final class ProfileListScreen extends Screen {
 					.bounds(left, y, 180, 20)
 					.build());
 
-			addRenderableWidget(Button.builder(Component.literal("Rename"), button -> {
-						minecraft.setScreen(new NameInputScreen(this, Component.translatable("keyconfigs.screen.rename"), name,
-								newName -> ProfileManager.rename(name, newName)));
-					})
+			addRenderableWidget(Button.builder(Component.literal("Rename"), button -> show(
+							new NameInputScreen(this, Component.translatable("keyconfigs.screen.rename"), name,
+									newName -> ProfileManager.rename(name, newName))))
 					.bounds(left + 184, y, 55, 20)
 					.build());
 
-			addRenderableWidget(Button.builder(Component.literal("Delete"), button -> {
-						minecraft.setScreen(new ConfirmScreen(
-								confirmed -> {
-									if (confirmed) {
-										ProfileManager.delete(name);
-									}
-									reload();
-								},
-								Component.translatable("keyconfigs.screen.delete_title"),
-								Component.translatable("keyconfigs.screen.delete_message", name)));
-					})
+			addRenderableWidget(Button.builder(Component.literal("Delete"), button -> show(new ConfirmScreen(
+							confirmed -> {
+								if (confirmed) {
+									ProfileManager.delete(name);
+								}
+								reload();
+							},
+							Component.translatable("keyconfigs.screen.delete_title"),
+							Component.translatable("keyconfigs.screen.delete_message", name))))
 					.bounds(left + 242, y, 55, 20)
 					.build());
 		}
 
 		int bottom = top + Math.max(names.size(), 1) * ROW_HEIGHT + 16;
 
-		addRenderableWidget(Button.builder(Component.translatable("keyconfigs.screen.save_current"), button -> {
-					minecraft.setScreen(new NameInputScreen(this, Component.translatable("keyconfigs.screen.save_current"), "",
-							newName -> ProfileManager.captureAndSave(newName)));
-				})
+		addRenderableWidget(Button.builder(Component.translatable("keyconfigs.screen.save_current"), button -> show(
+						new NameInputScreen(this, Component.translatable("keyconfigs.screen.save_current"), "",
+								newName -> ProfileManager.captureAndSave(newName))))
 				.bounds(left, bottom, listWidth, 20)
 				.build());
 
@@ -81,8 +77,12 @@ public final class ProfileListScreen extends Screen {
 				.build());
 	}
 
+	private void show(Screen screen) {
+		minecraft.gui.setScreen(screen);
+	}
+
 	private void reload() {
-		minecraft.setScreen(new ProfileListScreen(parent));
+		show(new ProfileListScreen(parent));
 	}
 
 	@Override
@@ -93,6 +93,6 @@ public final class ProfileListScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		minecraft.setScreen(parent);
+		show(parent);
 	}
 }

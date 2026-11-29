@@ -50,7 +50,7 @@ public final class NameInputScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (event.key() == 257 || event.key() == 335) { // GLFW_KEY_ENTER / KEY_KP_ENTER
+		if (event.isConfirmation()) {
 			confirm();
 			return true;
 		}
@@ -65,6 +65,6 @@ public final class NameInputScreen extends Screen {
 
 	@Override
 	public void onClose() {
-		minecraft.setScreen(parent);
+		minecraft.gui.setScreen(parent);
 	}
 }

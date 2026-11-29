@@ -1,6 +1,7 @@
 package com.keyconfigs.client;
 
 import com.keyconfigs.client.gui.ProfileListScreen;
+import com.keyconfigs.client.keybind.KeybindManagerScreen;
 import com.keyconfigs.client.profile.ProfileManager;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
@@ -10,7 +11,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public final class KeyConfigsClient implements ClientModInitializer {
 	public static final String MOD_ID = "keyconfigs";
@@ -19,6 +19,7 @@ public final class KeyConfigsClient implements ClientModInitializer {
 
 	private static KeyMapping openMenuKey;
 	private static KeyMapping cycleProfileKey;
+	private static KeyMapping openProfilesKey;
 
 	@Override
 	public void onInitializeClient() {
@@ -28,22 +29,31 @@ public final class KeyConfigsClient implements ClientModInitializer {
 
 		openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key." + MOD_ID + ".open_menu",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_K,
+				InputConstants.KEY_K,
+				CATEGORY
+		));
+
+		openProfilesKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+				"key." + MOD_ID + ".open_profiles",
+				InputConstants.UNKNOWN.getValue(),
 				CATEGORY
 		));
 
 		cycleProfileKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key." + MOD_ID + ".cycle_profile",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_UNKNOWN,
+				InputConstants.UNKNOWN.getValue(),
 				CATEGORY
 		));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openMenuKey.consumeClick()) {
-				if (client.screen == null) {
-					client.setScreen(new ProfileListScreen(null));
+				if (client.gui.screen() == null) {
+					client.gui.setScreen(new KeybindManagerScreen(null));
+				}
+			}
+			while (openProfilesKey.consumeClick()) {
+				if (client.gui.screen() == null) {
+					client.gui.setScreen(new ProfileListScreen(null));
 				}
 			}
 			while (cycleProfileKey.consumeClick()) {
