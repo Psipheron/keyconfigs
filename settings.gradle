@@ -10,3 +10,85 @@ pluginManagement {
 }
 
 rootProject.name = 'keyconfigs'
+
+// ---------------------------------------------------------------------------
+// Toolchain compatibility gate
+//
+// Fabric Loom 1.19.x is published to the Fabric maven with
+//   org.gradle.plugin.api-version = 9.8.0
+//   org.gradle.jvm.version        = 25
+// so it cannot even be loaded on Gradle < 9.8 or on a Gradle JVM < 25. Without
+// this check the failure shows up much later as an opaque
+// "Could not resolve net.fabricmc:fabric-loom" during buildscript classpath
+// resolution, which reads like a network/maven problem. Fail early and loudly.
+//
+// Settings are evaluated before buildscript classpaths resolve, so throwing
+// here is reachable and produces a real message.
+// ---------------------------------------------------------------------------
+
+// Gradle has no public version-comparison type, so compare dot-separated
+// numeric segments ourselves. Trailing qualifiers (rc/beta/snapshot) are
+// ignored, which is fine for a floor check.
+def versionAtLeast = { String actual, String minimum ->
+	def a = (actual ?: '0').tokenize('.-+').takeWhile { it ==~ /\d+/ }.collect { it as int }
+	def b = (minimum ?: '0').tokenize('.-+').takeWhile { it ==~ /\d+/ }.collect { it as int }
+	for (int i = 0; i < Math.max(a.size(), b.size()); i++) {
+		int left = i < a.size() ? a[i] : 0
+		int right = i < b.size() ? b[i] : 0
+		if (left != right) {
+			return left > right
+		}
+	}
+	true
+}
+
+def declaredProperties = new Properties()
+def declaredPropertiesFile = file('gradle.properties')
+if (declaredPropertiesFile.exists()) {
+	declaredPropertiesFile.withInputStream { declaredProperties.load(it) }
+}
+def readProperty = { String name, String fallback ->
+	providers.gradleProperty(name).getOrElse(declaredProperties.getProperty(name, fallback))
+}
+
+def minGradleVersion = '9.8'
+def minJvmVersion = 25
+def loomVersion = readProperty('loom_version', '1.19.x')
+
+if (!versionAtLeast(gradle.gradleVersion, minGradleVersion)) {
+	throw new GradleException(
+		"Fabric Loom ${loomVersion} requires Gradle ${minGradleVersion} or newer, but this build " +
+			"is running Gradle ${gradle.gradleVersion}. The wrapper pins a compatible version, so " +
+			"run ./gradlew rather than a system-wide 'gradle', or bump " +
+			"gradle/wrapper/gradle-wrapper.properties."
+	)
+}
+
+def gradleJvmVersion = Runtime.version().feature()
+if (gradleJvmVersion < minJvmVersion) {
+	throw new GradleException(
+		"Fabric Loom ${loomVersion} requires the Gradle JVM to be Java ${minJvmVersion} or newer, " +
+			"but Gradle is running on Java ${gradleJvmVersion} (${System.getProperty('java.home')}). " +
+			"Point org.gradle.java.home at a JDK ${minJvmVersion}+ in ~/.gradle/gradle.properties, " +
+			"add a toolchain in gradle/gradle-daemon-jvm.properties, or change 'Gradle JVM' in " +
+			"your IDE settings."
+	)
+}
+
+// ---------------------------------------------------------------------------
+// Fabric API compatibility gate
+//
+// Fabric API 0.16x for 26.x declares `fabricloader >=0.19.3` and `java >=25`
+// itself, and this mod inherits those floors. Catch a pinned loader that
+// contradicts the API here instead of as a dependency-resolution crash on a
+// player's machine.
+// ---------------------------------------------------------------------------
+def minLoaderVersion = readProperty('min_loader_version', '0.19.3')
+def loaderVersion = readProperty('loader_version', null)
+if (loaderVersion && !versionAtLeast(loaderVersion, minLoaderVersion)) {
+	throw new GradleException(
+		"Fabric API ${readProperty('fabric_api_version', '')} requires Fabric Loader " +
+			"${minLoaderVersion} or newer, but gradle.properties pins " +
+			"loader_version=${loaderVersion}. Raise loader_version, or pin an older Fabric API."
+	)
+}

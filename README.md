@@ -36,7 +36,7 @@ KeyMapping registry, so it covers vanilla keys and every other mod's keybinds to
 ## Requirements
 
 - Minecraft 26.3 (Fabric)
-- Fabric Loader ≥ 0.20.1
+- Fabric Loader ≥ 0.19.3
 - Fabric API
 - Java ≥ 25
 
