@@ -1,11 +1,26 @@
 {
-	"key.categories.keyconfigs": "KeyConfigs",
-	"key.keyconfigs.open_menu": "Open Profile Manager",
+	"key.category.keyconfigs.main": "KeyConfigs",
+	"key.keyconfigs.open_menu": "Open Keybind Manager",
+	"key.keyconfigs.open_profiles": "Open Keybind Profiles",
 	"key.keyconfigs.cycle_profile": "Cycle Keybind Profile",
 	"keyconfigs.screen.title": "Keybind Profiles",
 	"keyconfigs.screen.rename": "Rename Profile",
 	"keyconfigs.screen.save_current": "Save Current Bindings As...",
 	"keyconfigs.screen.delete_title": "Delete Profile",
 	"keyconfigs.screen.delete_message": "Are you sure you want to delete the profile \"%s\"? This cannot be undone.",
-	"keyconfigs.switched": "Switched to keybind profile: %s"
+	"keyconfigs.switched": "Switched to keybind profile: %s",
+
+	"keyconfigs.keybinds.title": "Keybind Manager",
+	"keyconfigs.keybinds.search": "Search",
+	"keyconfigs.keybinds.search_hint": "Search actions or keys (try \"k\", \"tilde\", \"spritn\")",
+	"keyconfigs.keybinds.conflicts_only": "Conflicts only",
+	"keyconfigs.keybinds.profiles": "Profiles...",
+	"keyconfigs.keybinds.press_key": "Press a key for %s — Esc to cancel",
+	"keyconfigs.keybinds.conflicts_header": "Conflicts (%s keys)",
+	"keyconfigs.keybinds.all_header": "All bindings (%s)",
+	"keyconfigs.keybinds.no_conflicts": "No conflicting keybinds — every key is unique.",
+	"keyconfigs.keybinds.no_results": "No bindings match your search.",
+	"keyconfigs.keybinds.summary": "%s bindings • %s conflicting keys",
+	"keyconfigs.keybinds.summary_filtered": "%s of %s bindings • %s conflicting keys",
+	"keyconfigs.keybinds.list_usage": "Scroll to browse. Left-click a key to rebind, right-click to reset."
 }
